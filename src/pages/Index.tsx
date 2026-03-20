@@ -32,6 +32,29 @@ const aulasIniciais: Video[] = [
   { title: "Ponto Baixíssimo", videoId: "v12Q32402_c" },
 ];
 
+const PixCard = () => {
+  const [copied, setCopied] = useState(false);
+  const handleCopy = () => {
+    navigator.clipboard.writeText("33999811231");
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+  return (
+    <div className="rounded-2xl px-4 py-3 flex items-center justify-between gap-3"
+         style={{ background: "linear-gradient(135deg, hsl(15,55%,48%), hsl(15,55%,36%))", boxShadow: "0 4px 16px hsl(15,55%,45%,0.3), inset 0 1px 0 hsl(15,40%,60%)" }}>
+      <div className="min-w-0">
+        <p className="text-[hsl(35,40%,96%)] text-xs font-medium opacity-80">Chave PIX · Copia e Cola</p>
+        <p className="text-[hsl(35,40%,96%)] text-sm font-bold tracking-wide">33999811231</p>
+        <p className="text-[hsl(35,40%,96%)] text-xs opacity-70">Elenilda Maria Braga</p>
+      </div>
+      <button onClick={handleCopy} className="shrink-0 w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-200 active:scale-95"
+              style={{ background: "hsl(35,40%,96%,0.2)", backdropFilter: "blur(4px)" }}>
+        {copied ? <Check className="w-5 h-5 text-[hsl(35,40%,96%)]" /> : <Copy className="w-5 h-5 text-[hsl(35,40%,96%)]" />}
+      </button>
+    </div>
+  );
+};
+
 const VideoCard = ({ video, onClick, index }: { video: Video; onClick: () => void; index: number }) => {
   const [visible, setVisible] = useState(false);
   const ref = useRef<HTMLButtonElement>(null);

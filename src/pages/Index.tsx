@@ -30,11 +30,6 @@ const aulasIniciais: Video[] = [
   { title: "Ponto Alto", videoId: "voNB2MvNxLU" },
   { title: "Meio Ponto Alto", videoId: "KETfpt3qopo" },
   { title: "Ponto Baixíssimo", videoId: "v12Q32402_c" },
-  { title: "Círculo Normal e Mágico", videoId: "Yg-7-X2bX0Q" },
-  { title: "Quadrado Simples", videoId: "Yg-7-X2bX0Q" },
-  { title: "Aumentos e Diminuições", videoId: "Yg-7-X2bX0Q" },
-  { title: "Arremate", videoId: "Yg-7-X2bX0Q" },
-  { title: "Como fazer Crochê", videoId: "Yg-7-X2bX0Q" },
 ];
 
 const VideoCard = ({ video, onClick, index }: { video: Video; onClick: () => void; index: number }) => {

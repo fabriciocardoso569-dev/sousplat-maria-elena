@@ -29,7 +29,7 @@ const aulasIniciais: Video[] = [
   { title: "Ponto Baixo", videoId: "J5vof2o91yM" },
   { title: "Ponto Alto", videoId: "voNB2MvNxLU" },
   { title: "Meio Ponto Alto", videoId: "KETfpt3qopo" },
-  { title: "Ponto Baixíssimo", videoId: "v12Q32402_c" },
+  
 ];
 
 const PixCard = () => {

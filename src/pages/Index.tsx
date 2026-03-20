@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Play, X } from "lucide-react";
+import { Play, X, Copy, Check } from "lucide-react";
 import coverImg from "@/assets/cover.png";
 
 type Video = { title: string; videoId: string };
@@ -30,12 +30,30 @@ const aulasIniciais: Video[] = [
   { title: "Ponto Alto", videoId: "voNB2MvNxLU" },
   { title: "Meio Ponto Alto", videoId: "KETfpt3qopo" },
   { title: "Ponto Baixíssimo", videoId: "v12Q32402_c" },
-  { title: "Círculo Normal e Mágico", videoId: "Yg-7-X2bX0Q" },
-  { title: "Quadrado Simples", videoId: "Yg-7-X2bX0Q" },
-  { title: "Aumentos e Diminuições", videoId: "Yg-7-X2bX0Q" },
-  { title: "Arremate", videoId: "Yg-7-X2bX0Q" },
-  { title: "Como fazer Crochê", videoId: "Yg-7-X2bX0Q" },
 ];
+
+const PixCard = () => {
+  const [copied, setCopied] = useState(false);
+  const handleCopy = () => {
+    navigator.clipboard.writeText("33999811231");
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+  return (
+    <div className="rounded-2xl px-4 py-3 flex items-center justify-between gap-3"
+         style={{ background: "linear-gradient(135deg, hsl(15,55%,48%), hsl(15,55%,36%))", boxShadow: "0 4px 16px hsl(15,55%,45%,0.3), inset 0 1px 0 hsl(15,40%,60%)" }}>
+      <div className="min-w-0">
+        <p className="text-[hsl(35,40%,96%)] text-xs font-medium opacity-80">Chave PIX · Copia e Cola</p>
+        <p className="text-[hsl(35,40%,96%)] text-sm font-bold tracking-wide">33999811231</p>
+        <p className="text-[hsl(35,40%,96%)] text-xs opacity-70">Elenilda Maria Braga</p>
+      </div>
+      <button onClick={handleCopy} className="shrink-0 w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-200 active:scale-95"
+              style={{ background: "hsl(35,40%,96%,0.2)", backdropFilter: "blur(4px)" }}>
+        {copied ? <Check className="w-5 h-5 text-[hsl(35,40%,96%)]" /> : <Copy className="w-5 h-5 text-[hsl(35,40%,96%)]" />}
+      </button>
+    </div>
+  );
+};
 
 const VideoCard = ({ video, onClick, index }: { video: Video; onClick: () => void; index: number }) => {
   const [visible, setVisible] = useState(false);
@@ -101,6 +119,11 @@ const Index = () => {
         <div className="relative overflow-hidden rounded-b-3xl shadow-[0_8px_30px_hsl(15,55%,45%,0.2)]">
           <img src={coverImg} alt="Ateliê Maria Elena – Cursos de Crochê e Sousplat" className="w-full object-cover" />
         </div>
+      </div>
+
+      {/* PIX */}
+      <div className={`px-4 pt-4 transition-all duration-600 delay-150 ${heroVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
+        <PixCard />
       </div>
 
       {/* Category Tabs */}

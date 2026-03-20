@@ -121,6 +121,11 @@ const Index = () => {
         </div>
       </div>
 
+      {/* PIX */}
+      <div className={`px-4 pt-4 transition-all duration-600 delay-150 ${heroVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
+        <PixCard />
+      </div>
+
       {/* Category Tabs */}
       <div className={`px-4 pt-6 pb-2 transition-all duration-600 delay-200 ${heroVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
         <div className="flex gap-3">

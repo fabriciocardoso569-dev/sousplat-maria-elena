@@ -176,15 +176,22 @@ const Index = () => {
                 <X className="w-5 h-5" />
               </button>
             </div>
-            {/* Embed */}
-            <div className="relative aspect-video bg-[hsl(20,25%,8%)]">
+            {/* Embed — CSS hides YouTube logo watermark */}
+            <div className="relative aspect-video bg-[hsl(20,25%,8%)] overflow-hidden">
               <iframe
-                src={`https://www.youtube-nocookie.com/embed/${activeVideo.videoId}?autoplay=1&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&disablekb=0&fs=1&controls=1`}
+                src={`https://www.youtube-nocookie.com/embed/${activeVideo.videoId}?autoplay=1&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&disablekb=0&fs=1&controls=1&cc_load_policy=0`}
                 className="absolute inset-0 w-full h-full"
                 allow="autoplay; encrypted-media; fullscreen"
                 allowFullScreen
                 title={activeVideo.title}
+                style={{ border: "none" }}
               />
+              {/* Cover bottom-right YouTube logo */}
+              <div className="absolute bottom-[38px] right-2 w-[78px] h-[20px] rounded-sm pointer-events-none"
+                   style={{ background: "hsl(20,25%,8%)" }} />
+              {/* Cover top-right YouTube watermark */}
+              <div className="absolute top-2 right-2 w-[40px] h-[28px] rounded-sm pointer-events-none"
+                   style={{ background: "hsl(20,25%,8%)" }} />
             </div>
           </div>
         </div>

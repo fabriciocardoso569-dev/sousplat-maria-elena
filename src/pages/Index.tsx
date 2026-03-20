@@ -43,7 +43,7 @@ const PixCard = () => {
     <div className="rounded-2xl px-4 py-3 flex items-center justify-between gap-3"
          style={{ background: "linear-gradient(135deg, hsl(15,55%,48%), hsl(15,55%,36%))", boxShadow: "0 4px 16px hsl(15,55%,45%,0.3), inset 0 1px 0 hsl(15,40%,60%)" }}>
       <div className="min-w-0">
-        <p className="text-[hsl(35,40%,96%)] text-xs font-medium opacity-80">Chave PIX · Copia e Cola</p>
+        <p className="text-[hsl(35,40%,96%)] text-xs font-medium opacity-80">Chave PIX</p>
         <p className="text-[hsl(35,40%,96%)] text-sm font-bold tracking-wide">33999811231</p>
         <p className="text-[hsl(35,40%,96%)] text-xs opacity-70">Elenilda Maria Braga</p>
       </div>

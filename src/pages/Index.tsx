@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Play, X } from "lucide-react";
+import { Play, X, Copy, Check } from "lucide-react";
 import coverImg from "@/assets/cover.png";
 
 type Video = { title: string; videoId: string };
